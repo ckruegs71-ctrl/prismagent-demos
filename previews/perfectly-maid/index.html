@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="googlebot" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Proposed design: Perfectly Maid Commercial Cleaning</title>
+<link rel="icon" href="assets/favicon.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Smythe&family=Mulish:wght@300;400;600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #213a4e;      /* her site's dark accent: headlines */
+    --ink: #182141;       /* her site's "black" */
+    --slate: #536f7f;     /* her site's accent: buttons */
+    --slate-dark: #445d6c;
+    --mist: #7d99a0;      /* her site's light accent */
+    --text: #4b5a66;
+    --line: #dbe4e8;
+    --tint: #eff4f6;
+    --flag-ink: #8a5300;
+    --flag-bg: #fff3d6;
+    --flag-line: #f0cf86;
+    --radius-photo: 28px;
+    --head: "Smythe", "Georgia", serif;   /* free stand-in for her Adobe Fonts headline face */
+    --body: "Mulish", "Segoe UI", sans-serif;
+    --ui: "Poppins", "Segoe UI", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font-family: var(--body); font-weight: 400; color: var(--text); font-size: 17px; line-height: 1.65; background: #fff; }
+  img { max-width: 100%; display: block; }
+  a { color: var(--slate); }
+  h1, h2, h3 { font-family: var(--head); font-weight: 400; color: var(--navy); line-height: 1.12; margin: 0; letter-spacing: .01em; text-wrap: balance; }
+  .wrap { width: min(1180px, 100% - 48px); margin: 0 auto; }
+
+  /* Mockup notice */
+  .mock-bar { background: var(--tint); color: #5d7280; border-bottom: 1px solid var(--line); font-family: var(--ui); font-size: 12px; letter-spacing: .02em; text-align: center; padding: 7px 16px; }
+  .mock-bar strong { color: var(--navy); font-weight: 600; }
+  .mock-bar a { color: var(--slate); text-underline-offset: 3px; }
+  .mock-bar .short { display: none; }
+
+  /* Header, modeled on her current site */
+  header.site { background: #fff; box-shadow: 0 10px 30px -18px rgba(33,58,78,.35); position: relative; z-index: 5; }
+  .head-row { display: flex; align-items: center; justify-content: space-between; min-height: 94px; gap: 24px; }
+  .logo img { height: 68px; width: auto; }
+  nav.main ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 22px; }
+  nav.main a { font-family: var(--ui); font-size: 13px; letter-spacing: .16em; text-transform: uppercase; color: var(--ink); text-decoration: none; padding: 6px 0; border-bottom: 1px solid transparent; }
+  nav.main a.active { border-bottom-color: var(--ink); }
+  nav.main .new { position: relative; }
+  .menu-btn { display: none; }
+
+  /* Buttons */
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; font-family: var(--ui); font-weight: 600; font-size: 15px; letter-spacing: .04em; text-decoration: none; border-radius: 7px; padding: 17px 28px; border: 2px solid var(--slate); cursor: pointer; transition: background .2s, color .2s, transform .2s; }
+  .btn-primary { background: var(--slate); color: #fff; }
+  .btn-primary:hover { background: var(--slate-dark); border-color: var(--slate-dark); transform: translateY(-1px); }
+  .btn-ghost { background: #fff; color: var(--slate); }
+  .btn-ghost:hover { background: var(--tint); }
+
+  /* Review flags for Beth */
+  .flag { display: inline-flex; align-items: baseline; gap: 6px; background: var(--flag-bg); color: var(--flag-ink); border: 1px solid var(--flag-line); border-radius: 6px; padding: 2px 9px; font-family: var(--ui); font-size: 12px; font-weight: 500; line-height: 1.5; letter-spacing: .01em; }
+  .flag::before { content: "To confirm"; font-weight: 600; text-transform: uppercase; font-size: 10.5px; letter-spacing: .08em; }
+  .flag.block { display: block; margin-top: 14px; padding: 8px 12px; }
+  .flag.block::before { display: block; }
+
+  .sample-tag { position: absolute; left: 14px; bottom: 14px; background: rgba(24,33,65,.72); color: #fff; font-family: var(--ui); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; padding: 4px 10px; border-radius: 4px; }
+
+  /* Deco divider, echoing her logo */
+  .deco { display: flex; align-items: center; justify-content: center; gap: 12px; color: var(--mist); margin: 0 auto 18px; }
+  .deco::before, .deco::after { content: ""; height: 1px; width: 56px; background: currentColor; }
+  .deco i { width: 8px; height: 8px; border: 1px solid currentColor; transform: rotate(45deg); }
+
+  .eyebrow { font-family: var(--ui); font-size: 13px; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; color: var(--slate); margin: 0 0 18px; }
+
+  /* Hero */
+  .hero { padding: 72px 0 64px; position: relative; overflow: hidden; }
+  .hero::after { content: ""; position: absolute; right: -180px; top: -120px; width: 620px; height: 620px; border-radius: 50%; background: radial-gradient(closest-side, #eaf1f4, rgba(234,241,244,0)); z-index: -1; }
+  .hero-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 56px; align-items: center; }
+  .hero h1 { font-size: clamp(46px, 5.4vw, 70px); line-height: 1.04; }
+  .hero .lede { font-size: 19px; font-weight: 300; color: var(--text); margin: 22px 0 30px; max-width: 34em; }
+  .hero .lede strong { font-weight: 600; color: var(--navy); }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 14px; }
+  .quick-ask { margin-top: 22px; display: inline-flex; align-items: center; gap: 10px; font-family: var(--ui); font-size: 14px; color: var(--navy); background: none; border: 0; padding: 0; cursor: pointer; }
+  .quick-ask span.dot { width: 34px; height: 34px; border-radius: 50%; background: var(--tint); display: grid; place-items: center; }
+  .quick-ask u { text-decoration-color: var(--mist); text-underline-offset: 4px; }
+  .hero-photo { position: relative; }
+  .hero-photo img { border-radius: var(--radius-photo); aspect-ratio: 4 / 3.4; object-fit: cover; width: 100%; box-shadow: 0 30px 60px -30px rgba(33,58,78,.45); }
+  .hero-photo .card { position: absolute; right: -14px; top: 28px; background: #fff; border-radius: 14px; padding: 14px 18px; box-shadow: 0 16px 40px -18px rgba(33,58,78,.5); font-family: var(--ui); font-size: 13px; color: var(--navy); line-height: 1.4; }
+  .hero-photo .card b { display: block; font-family: var(--head); font-weight: 400; font-size: 29px; line-height: 1.1; }
+
+  .trust { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .trust ul { list-style: none; margin: 0; padding: 20px 0; display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 14px 24px; }
+  .trust li { display: flex; align-items: center; gap: 12px; font-family: var(--ui); font-size: 14px; color: var(--navy); }
+  .trust svg { flex: none; color: var(--slate); }
+
+  section.band { padding: 88px 0; }
+  .center { text-align: center; }
+  .section-head { max-width: 720px; margin: 0 auto 48px; }
+  .section-head h2 { font-size: clamp(38px, 4.3vw, 54px); }
+  .section-head p { margin: 14px 0 0; font-weight: 300; font-size: 18px; }
+
+  /* Who we clean for */
+  .who { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+  .who .tile { border: 1px solid var(--line); border-radius: 18px; padding: 26px 22px; background: #fff; }
+  .who .tile svg { color: var(--slate); margin-bottom: 14px; }
+  .who h3 { font-size: 28px; margin-bottom: 6px; }
+  .who p { margin: 0; font-size: 15.5px; }
+  .who-note { text-align: center; margin-top: 22px; }
+
+  /* What a visit covers */
+  .covers { background: var(--tint); }
+  .covers-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 60px; align-items: start; }
+  .covers-photo { position: relative; position: sticky; top: 24px; }
+  .covers-photo img { border-radius: var(--radius-photo); aspect-ratio: 4 / 4.4; object-fit: cover; width: 100%; }
+  .covers h2 { font-size: clamp(38px, 4.3vw, 54px); margin-bottom: 10px; }
+  .checks { display: grid; grid-template-columns: 1fr 1fr; gap: 26px 32px; margin-top: 30px; }
+  .checks h3 { font-size: 26px; margin-bottom: 8px; display: flex; align-items: center; gap: 10px; }
+  .checks h3::before { content: ""; width: 10px; height: 10px; border: 1.5px solid var(--slate); transform: rotate(45deg); flex: none; }
+  .checks ul { margin: 0; padding-left: 20px; font-size: 15.5px; }
+  .checks li { margin: 3px 0; }
+  .extras { margin-top: 30px; background: #fff; border-radius: 14px; padding: 18px 22px; font-size: 15.5px; border-left: 3px solid var(--mist); }
+  .extras b { color: var(--navy); font-weight: 600; }
+
+  /* Steps */
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; counter-reset: step; position: relative; }
+  .steps::before { content: ""; position: absolute; top: 34px; left: 12%; right: 12%; height: 1px; background: repeating-linear-gradient(90deg, var(--mist) 0 6px, transparent 6px 12px); }
+  .step { text-align: center; padding: 0 18px; position: relative; }
+  .step .num { width: 68px; height: 68px; margin: 0 auto 18px; border-radius: 50%; background: #fff; border: 1px solid var(--mist); display: grid; place-items: center; font-family: var(--head); font-size: 38px; color: var(--navy); position: relative; }
+  .step h3 { font-size: 28px; margin-bottom: 8px; }
+  .step p { margin: 0; font-size: 15.5px; }
+  .steps-cta { text-align: center; margin-top: 44px; }
+
+  /* Why */
+  .why { background: var(--navy); color: #d6e1e7; position: relative; overflow: hidden; }
+  .why::before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(135deg, rgba(255,255,255,.025) 0 2px, transparent 2px 22px); }
+  .why .wrap { position: relative; }
+  .why h2 { color: #fff; font-size: clamp(38px, 4.3vw, 54px); }
+  .why .deco { color: #8fb0bb; }
+  .why-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 34px; margin-top: 46px; }
+  .why-grid h3 { color: #fff; font-size: 28px; margin-bottom: 8px; }
+  .why-grid p { margin: 0; font-size: 15.5px; font-weight: 300; }
+  .why .flag { margin-top: 8px; }
+
+  /* FAQ */
+  .faq { max-width: 860px; margin: 0 auto; }
+  .faq details { border-bottom: 1px solid var(--line); padding: 4px 0; }
+  .faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 18px 0; font-family: var(--head); font-size: 27px; line-height: 1.15; color: var(--navy); }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: "+"; font-family: var(--ui); font-weight: 300; font-size: 28px; color: var(--slate); line-height: 1; transition: transform .2s; }
+  .faq details[open] summary::after { transform: rotate(45deg); }
+  .faq details p { margin: 0 0 20px; max-width: 46em; }
+
+  /* Walkthrough form */
+  .request { background: linear-gradient(180deg, var(--tint), #fff); }
+  .request-grid { display: grid; grid-template-columns: 1.25fr .75fr; gap: 40px; align-items: start; }
+  form.walk { background: #fff; border-radius: 22px; padding: 38px; box-shadow: 0 24px 60px -34px rgba(33,58,78,.45); border: 1px solid var(--line); }
+  form.walk h2 { font-size: clamp(36px, 3.9vw, 48px); }
+  form.walk .intro { margin: 10px 0 26px; font-weight: 300; }
+  .sample-note { display: flex; gap: 10px; align-items: center; background: var(--tint); border-radius: 10px; padding: 10px 14px; font-family: var(--ui); font-size: 12.5px; color: var(--navy); margin-bottom: 24px; }
+  .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 20px; }
+  .field.full { grid-column: 1 / -1; }
+  label { display: block; font-family: var(--ui); font-size: 13px; font-weight: 500; color: var(--navy); margin-bottom: 6px; letter-spacing: .02em; }
+  label .req { color: #a2452f; }
+  label .opt { color: #7b8a95; font-weight: 400; }
+  input, select, textarea { width: 100%; font: inherit; font-size: 16px; color: var(--ink); padding: 13px 14px; border: 1px solid #c9d5db; border-radius: 8px; background: #fbfdfe; }
+  input:focus, select:focus, textarea:focus { outline: 2px solid var(--mist); outline-offset: 1px; border-color: var(--mist); }
+  textarea { min-height: 84px; resize: vertical; }
+  .form-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; margin-top: 26px; }
+  .form-foot p { margin: 0; font-size: 14.5px; flex: 1 1 240px; }
+  .form-msg { display: none; margin-top: 18px; background: #eaf4ee; color: #285c3c; border-radius: 10px; padding: 14px 16px; font-size: 15px; }
+  .form-msg.show { display: block; }
+  aside.side { display: grid; gap: 20px; }
+  .side .photo { position: relative; }
+  .side .photo img { border-radius: var(--radius-photo); aspect-ratio: 4 / 3.2; object-fit: cover; width: 100%; }
+  .side .call { background: var(--navy); color: #dbe6ec; border-radius: 20px; padding: 26px; }
+  .side .call h3 { color: #fff; font-size: 31px; margin-bottom: 6px; }
+  .side .call a.phone { display: inline-block; color: #fff; font-family: var(--ui); font-weight: 600; font-size: 22px; letter-spacing: .03em; text-decoration: none; margin: 8px 0 4px; }
+  .side .call p { margin: 0; font-size: 15px; font-weight: 300; }
+  .side .next { border: 1px solid var(--line); border-radius: 20px; padding: 22px 24px; font-size: 15px; }
+  .side .next h3 { font-size: 25px; margin-bottom: 8px; }
+  .side .next ol { margin: 0; padding-left: 20px; }
+
+  /* Areas + cross link */
+  .areas-grid { display: grid; grid-template-columns: 1.3fr .7fr; gap: 40px; align-items: center; }
+  .areas h2 { font-size: 42px; margin-bottom: 14px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chips span { border: 1px solid var(--line); border-radius: 999px; padding: 5px 14px; font-size: 14.5px; color: var(--navy); background: #fff; }
+  .home-link { border-radius: 20px; background: var(--tint); padding: 28px; }
+  .home-link h3 { font-size: 30px; margin-bottom: 6px; }
+  .home-link p { margin: 0 0 14px; font-size: 15.5px; }
+  .home-link a { font-family: var(--ui); font-weight: 600; font-size: 14px; letter-spacing: .04em; text-decoration: none; }
+
+  footer.site { background: #fff; border-top: 1px solid var(--line); padding: 46px 0 30px; font-size: 15px; }
+  .foot-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 28px; align-items: center; }
+  .foot-row img { height: 58px; width: auto; }
+  .foot-row .contact { font-family: var(--ui); font-size: 14px; color: var(--navy); line-height: 1.9; }
+  .foot-row .contact a { color: var(--navy); text-decoration: none; }
+  .foot-small { margin-top: 26px; font-size: 13px; color: #7b8a95; }
+
+  /* Receptionist preview */
+  .rx-launch { position: fixed; right: 22px; bottom: 22px; z-index: 20; display: flex; align-items: center; gap: 10px; background: var(--slate); color: #fff; border: 0; border-radius: 999px; padding: 14px 20px 14px 16px; font-family: var(--ui); font-weight: 600; font-size: 14.5px; letter-spacing: .02em; box-shadow: 0 14px 30px -12px rgba(24,33,65,.55); cursor: pointer; }
+  .rx-launch .pulse { width: 10px; height: 10px; border-radius: 50%; background: #9fe0b8; box-shadow: 0 0 0 0 rgba(159,224,184,.7); animation: pulse 2.4s infinite; }
+  @keyframes pulse { 70% { box-shadow: 0 0 0 10px rgba(159,224,184,0); } 100% { box-shadow: 0 0 0 0 rgba(159,224,184,0); } }
+  .rx-panel { position: fixed; right: 22px; bottom: 90px; z-index: 21; width: 360px; max-width: calc(100vw - 28px); background: #fff; border-radius: 20px; box-shadow: 0 30px 70px -24px rgba(24,33,65,.55); border: 1px solid var(--line); overflow: hidden; display: none; }
+  .rx-panel.open { display: block; animation: rise .25s ease-out; }
+  @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+  .rx-top { background: var(--navy); color: #fff; padding: 16px 18px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  .rx-top b { font-family: var(--head); font-weight: 400; font-size: 25px; display: block; }
+  .rx-top small { font-family: var(--ui); font-size: 11.5px; color: #b9cdd6; letter-spacing: .04em; }
+  .rx-top button { background: none; border: 0; color: #fff; font-size: 22px; cursor: pointer; line-height: 1; }
+  .rx-body { padding: 16px; display: grid; gap: 10px; font-size: 14.5px; line-height: 1.5; background: #f7fafb; }
+  .msg { max-width: 88%; padding: 10px 13px; border-radius: 14px; }
+  .msg.bot { background: #fff; border: 1px solid var(--line); border-bottom-left-radius: 4px; color: var(--ink); }
+  .msg.you { background: var(--slate); color: #fff; justify-self: end; border-bottom-right-radius: 4px; }
+  .rx-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 12px 16px 6px; }
+  .rx-actions span { text-align: center; border: 1px solid var(--line); border-radius: 10px; padding: 9px; font-family: var(--ui); font-size: 13px; color: var(--navy); }
+  .rx-foot { padding: 6px 16px 14px; font-family: var(--ui); font-size: 11px; color: #7b8a95; text-align: center; }
+
+  /* Page-load reveal */
+  .reveal { opacity: 0; transform: translateY(14px); animation: in .7s ease-out forwards; }
+  .d1 { animation-delay: .05s; } .d2 { animation-delay: .15s; } .d3 { animation-delay: .25s; } .d4 { animation-delay: .35s; }
+  @keyframes in { to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .reveal { animation: none; opacity: 1; transform: none; } .rx-launch .pulse { animation: none; } }
+
+  /* Tablet and phone */
+  @media (max-width: 1240px) {
+    .trust ul { grid-template-columns: repeat(2, auto); justify-content: start; gap: 14px 48px; }
+  }
+  @media (max-width: 1080px) {
+    nav.main ul { gap: 14px; }
+    nav.main a { font-size: 11.5px; letter-spacing: .12em; }
+    .who, .why-grid { grid-template-columns: repeat(2, 1fr); }
+    .trust ul { grid-template-columns: repeat(2, auto); justify-content: start; gap: 14px 48px; }
+  }
+  @media (max-width: 860px) {
+    nav.main { display: none; }
+    .menu-btn { display: flex; align-items: center; gap: 14px; }
+    .menu-btn a.tel { font-family: var(--ui); font-weight: 600; font-size: 14px; color: var(--slate); text-decoration: none; }
+    .menu-btn span.burger { width: 26px; height: 18px; display: grid; align-content: space-between; }
+    .menu-btn span.burger i { height: 2px; background: var(--ink); display: block; }
+    .head-row { min-height: 76px; }
+    .logo img { height: 52px; }
+    .hero { padding: 40px 0 48px; }
+    .hero-grid, .covers-grid, .request-grid, .areas-grid { grid-template-columns: 1fr; gap: 34px; }
+    .hero-photo img { aspect-ratio: 16 / 10; }
+    .hero-photo .card { right: 12px; top: auto; bottom: -18px; }
+    .covers-photo { position: relative; top: 0; }
+    .covers-photo img { aspect-ratio: 16 / 10; }
+    .steps { grid-template-columns: 1fr 1fr; gap: 34px 0; }
+    .steps::before { display: none; }
+    section.band { padding: 64px 0; }
+  }
+  @media (max-width: 560px) {
+    body { font-size: 16px; }
+    .wrap { width: calc(100% - 36px); }
+    .mock-bar { font-size: 11px; }
+    .mock-bar .long { display: none; }
+    .mock-bar .short { display: inline; }
+    .hero-photo .card { display: none; }
+    .trust ul { grid-template-columns: 1fr; }
+    .hero .lede { font-size: 17.5px; }
+    .cta-row .btn { width: 100%; }
+    .who, .why-grid, .checks, .fields { grid-template-columns: 1fr; }
+    .steps { grid-template-columns: 1fr; }
+    .step { text-align: left; display: grid; grid-template-columns: 56px 1fr; gap: 0 16px; padding: 0; }
+    .step .num { width: 52px; height: 52px; font-size: 30px; margin: 0; grid-row: span 2; }
+    form.walk { padding: 26px 20px; }
+    .form-foot .btn { width: 100%; }
+    .faq summary { font-size: 23px; }
+    .rx-launch { right: 14px; bottom: 14px; padding: 12px 16px 12px 14px; font-size: 13.5px; }
+    .rx-panel { right: 14px; bottom: 76px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="mock-bar" role="note"><strong>Proposed website design.</strong> <span class="long">Not the live Perfectly Maid site. Photos are sample stock images. <a href="https://www.perfectlymaidrva.com/" rel="nofollow noopener">Visit the current site</a></span><span class="short">Not the live site. Sample photos.</span></div>
+
+<header class="site">
+  <div class="wrap head-row">
+    <a class="logo" href="#top" aria-label="Perfectly Maid, Inc."><img src="assets/perfectly-maid-logo.webp" alt="Perfectly Maid, Inc."></a>
+    <nav class="main" aria-label="Main">
+      <ul>
+        <li><a href="https://www.perfectlymaidrva.com/" rel="nofollow noopener">Home</a></li>
+        <li><a href="https://www.perfectlymaidrva.com/about" rel="nofollow noopener">About</a></li>
+        <li><a href="https://www.perfectlymaidrva.com/testimonials" rel="nofollow noopener">Testimonials</a></li>
+        <li><a href="https://www.perfectlymaidrva.com/services/home-cleaning" rel="nofollow noopener">Home Cleaning</a></li>
+        <li class="new"><a class="active" href="#top" aria-current="page">Commercial Cleaning</a></li>
+        <li><a href="https://www.perfectlymaidrva.com/faq" rel="nofollow noopener">FAQ</a></li>
+        <li><a href="https://www.perfectlymaidrva.com/contact" rel="nofollow noopener">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="menu-btn"><a class="tel" href="tel:+18049227171">(804) 922-7171</a><span class="burger" aria-hidden="true"><i></i><i></i><i></i></span></div>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow reveal d1">Perfectly Maid Commercial Cleaning</p>
+        <h1 class="reveal d2">Recurring cleaning for small offices in the Richmond area</h1>
+        <p class="lede reveal d3">Daily, weekly or monthly cleaning for insurance agencies, professional suites and other local businesses. <strong>Licensed, bonded and insured</strong>, with no long-term contract.</p>
+        <div class="cta-row reveal d4">
+          <a class="btn btn-primary" href="#walkthrough">Request a Walkthrough</a>
+          <a class="btn btn-ghost" href="tel:+18049227171">Call (804) 922-7171</a>
+        </div>
+        <button class="quick-ask reveal d4" type="button" data-rx-open>
+          <span class="dot"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></span>
+          <u>Need a quick answer? Ask our receptionist</u>
+        </button>
+      </div>
+      <div class="hero-photo reveal d2">
+        <img src="assets/sample-conference-room.webp" alt="Small, tidy office conference room with a white table and chairs">
+        <span class="sample-tag">Sample photo</span>
+        <div class="card"><b>Free walkthrough</b>and estimate for your office</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="trust">
+    <div class="wrap">
+      <ul>
+        <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l7 3v6c0 4.5-3 7.6-7 9-4-1.4-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>Licensed, bonded and insured</li>
+        <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Background-checked employees</li>
+        <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 11l3 3 7-7"/><rect x="3" y="3" width="18" height="18" rx="3"/></svg>No long-term contract</li>
+        <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Locally owned since 2011 <span class="flag">2009 or 2011?</span></span></li>
+      </ul>
+    </div>
+  </div>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="section-head center">
+        <div class="deco"><i></i></div>
+        <h2>Made for small local offices</h2>
+        <p>The kind of place where the same few people come in every morning and clients stop by during the day.</p>
+      </div>
+      <div class="who">
+        <div class="tile">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3l8 4v2H4V7l8-4z"/><path d="M6 10v7M10 10v7M14 10v7M18 10v7M3 20h18"/></svg>
+          <h3>Insurance agencies</h3>
+          <p>A front desk, a few offices and a waiting area that clients see first.</p>
+        </div>
+        <div class="tile">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M8 7h2M14 7h2M8 11h2M14 11h2M8 15h2M14 15h2"/></svg>
+          <h3>Professional suites</h3>
+          <p>Accounting, real estate and similar offices in a low-rise building.</p>
+        </div>
+        <div class="tile">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 9l9-6 9 6v11H3V9z"/><path d="M9 20v-6h6v6"/></svg>
+          <h3>Showrooms</h3>
+          <p>Floors, glass and displays kept ready for customers.</p>
+        </div>
+        <div class="tile">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M2 20c.8-3 3-5 6-5s5.2 2 6 5M12 20c.8-3 1.2-5 4-5 3 0 5.2 2 6 5"/></svg>
+          <h3>Clubhouses and common areas</h3>
+          <p>Shared spaces that need a regular reset between busy days.</p>
+        </div>
+      </div>
+      <p class="who-note"><span class="flag">which office types to feature, and any size limit</span></p>
+    </div>
+  </section>
+
+  <section class="band covers">
+    <div class="wrap covers-grid">
+      <div class="covers-photo">
+        <img src="assets/sample-open-office.webp" alt="Small open office with a few desks and large windows">
+        <span class="sample-tag">Sample photo</span>
+      </div>
+      <div>
+        <p class="eyebrow">What a regular visit covers</p>
+        <h2>Every room your staff and clients use</h2>
+        <p>We set the checklist with you at the walkthrough, so each visit covers what your office needs.</p>
+        <div class="checks">
+          <div>
+            <h3>Workstations</h3>
+            <ul><li>Desks and high-touch areas sanitized</li><li>Surfaces dusted</li></ul>
+          </div>
+          <div>
+            <h3>Restrooms</h3>
+            <ul><li>Toilets and sinks scrubbed</li><li>Door handles and light switches disinfected</li><li>Supplies restocked</li></ul>
+          </div>
+          <div>
+            <h3>Break rooms</h3>
+            <ul><li>Countertops sanitized</li><li>Appliances wiped down</li><li>Sinks cleaned</li></ul>
+          </div>
+          <div>
+            <h3>Reception and meeting rooms</h3>
+            <ul><li>Entryway and waiting area tidied</li><li>Conference tables and chairs cleaned</li><li>Glass and windows</li></ul>
+          </div>
+          <div>
+            <h3>Floors</h3>
+            <ul><li>Carpets vacuumed</li><li>Hard floors mopped</li></ul>
+          </div>
+        </div>
+        <div class="extras"><b>Extras when you need them:</b> deep cleaning the kitchen, cleaning out the office refrigerator, or a one-time deep clean after an event or renovation, for a reasonable fee.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="section-head center">
+        <div class="deco"><i></i></div>
+        <h2>How a walkthrough works</h2>
+        <p>No guesswork on price. Beth sees your space before she gives you a number.</p>
+      </div>
+      <div class="steps">
+        <div class="step"><div class="num">1</div><h3>Ask for a walkthrough</h3><p>Fill out the short form below or call. A phone number is all we need.</p></div>
+        <div class="step"><div class="num">2</div><h3>Beth calls you back</h3><p>She sets a time that works around your office hours.</p></div>
+        <div class="step"><div class="num">3</div><h3>Free estimate</h3><p>She walks the space and prices it by size, how often you want us and what you need done.</p></div>
+        <div class="step"><div class="num">4</div><h3>Pick your schedule</h3><p>Daily, weekly or monthly. We can usually fit you in within about 10 days.</p></div>
+      </div>
+      <div class="steps-cta"><a class="btn btn-primary" href="#walkthrough">Request a Walkthrough</a></div>
+    </div>
+  </section>
+
+  <section class="band why">
+    <div class="wrap">
+      <div class="center">
+        <div class="deco"><i></i></div>
+        <h2>Why Richmond offices call Perfectly Maid</h2>
+      </div>
+      <div class="why-grid">
+        <div><h3>Local and owner-run</h3><p>Based in Midlothian and serving the greater Richmond area. Beth prices every new office herself.</p></div>
+        <div><h3>Insured and checked</h3><p>Licensed, bonded and insured. Every employee goes through a background check.</p></div>
+        <div><h3>No contract</h3><p>We do business on a handshake. Change the schedule when your office needs change.</p></div>
+        <div><h3>Easy to pay</h3><p>Cash, check, Venmo or Zelle. We ask for 24 hours' notice to cancel or reschedule.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="section-head center">
+        <div class="deco"><i></i></div>
+        <h2>Office cleaning questions</h2>
+      </div>
+      <div class="faq">
+        <details open><summary>How do you price office cleaning?</summary><p>We walk through your space first and price it by its size, how often you want us and what you need done. The walkthrough and the estimate are free.</p></details>
+        <details open><summary>How often can you come?</summary><p>Daily, weekly or monthly, whatever fits your office. We also do one-time deep cleans.</p></details>
+        <details><summary>How soon can you start?</summary><p>We can usually work you into the schedule within about 10 days.</p></details>
+        <details open><summary>Can you clean before or after business hours?</summary><p><span class="flag">evenings, early mornings or weekends, and how that's arranged</span></p></details>
+        <details><summary>Do I have to sign a contract?</summary><p>No. We do business on a handshake, and we ask for 24 hours' notice if you need to cancel or reschedule a visit.</p></details>
+        <details><summary>Are you insured, and are your cleaners background-checked?</summary><p>Yes. We're licensed, bonded and insured, and we run background checks on all of our employees.</p></details>
+        <details><summary>Do you bring the supplies and equipment?</summary><p>Our team brings its own cleaning supplies and equipment. If someone in your office has a chemical sensitivity, we're happy to clean with products you provide. <span class="flag">supplies for every account?</span></p></details>
+        <details open><summary>Is there a minimum job size?</summary><p><span class="flag">smallest office or shortest visit she'll take on</span></p></details>
+        <details><summary>How do you handle keys and alarm codes?</summary><p><span class="flag">her practice, or drop this question</span></p></details>
+        <details><summary>What forms of payment do you accept?</summary><p>Cash, check, Venmo and Zelle.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="band request" id="walkthrough">
+    <div class="wrap request-grid">
+      <form class="walk" onsubmit="return false" aria-describedby="sample-note" novalidate>
+        <p class="eyebrow">Request a Walkthrough</p>
+        <h2>Tell us about your office</h2>
+        <p class="intro">Beth will call you to set a time for a free walkthrough and estimate.</p>
+        <div class="sample-note" id="sample-note"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>Sample form for this proposed design. It doesn't send or save anything.</div>
+        <div class="fields">
+          <div class="field"><label for="f-name">Your name</label><input id="f-name" type="text" autocomplete="off" placeholder="First and last name"></div>
+          <div class="field"><label for="f-biz">Business name</label><input id="f-biz" type="text" autocomplete="off" placeholder="Business name"></div>
+          <div class="field"><label for="f-phone">Phone <span class="req">(required)</span></label><input id="f-phone" type="tel" autocomplete="off" placeholder="(804) 555-0100"></div>
+          <div class="field"><label for="f-email">Email <span class="opt">(optional)</span></label><input id="f-email" type="email" autocomplete="off" placeholder="name@business.com"></div>
+          <div class="field full"><label for="f-addr">Office address</label><input id="f-addr" type="text" autocomplete="off" placeholder="Street, city"></div>
+          <div class="field"><label for="f-size">Rough size</label><input id="f-size" type="text" autocomplete="off" placeholder="e.g. 4 offices, 1 restroom"></div>
+          <div class="field"><label for="f-often">How often?</label>
+            <select id="f-often"><option>Not sure yet</option><option>Daily</option><option>Weekly</option><option>Monthly</option><option>One-time deep clean</option></select></div>
+          <div class="field full"><label for="f-time">Best time to call you</label><input id="f-time" type="text" autocomplete="off" placeholder="e.g. weekday mornings"></div>
+        </div>
+        <div class="form-foot">
+          <button class="btn btn-primary" type="button" id="sample-submit">Request a Walkthrough</button>
+          <p>Prefer to talk? Call <a href="tel:+18049227171">(804) 922-7171</a>.</p>
+        </div>
+        <div class="form-msg" id="form-msg" role="status">This is where Beth's thank-you message would appear: "Thanks! Beth will call you soon to set up your walkthrough." On this preview page nothing was sent.</div>
+      </form>
+      <aside class="side">
+        <div class="photo"><img src="assets/sample-meeting-room.webp" alt="Bright small meeting room with a white table and gray chairs"><span class="sample-tag">Sample photo</span></div>
+        <div class="call">
+          <h3>Rather call?</h3>
+          <a class="phone" href="tel:+18049227171">(804) 922-7171</a>
+          <p>Monday to Friday, 9 AM to 5 PM.</p>
+        </div>
+        <div class="next">
+          <h3>What happens next</h3>
+          <ol><li>Beth calls to set a time.</li><li>She walks your office with you.</li><li>You get a free estimate and pick a schedule.</li></ol>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="band areas">
+    <div class="wrap areas-grid">
+      <div>
+        <h2>Areas we serve</h2>
+        <div class="chips">
+          <span>Richmond</span><span>Midlothian</span><span>Chesterfield</span><span>Henrico</span><span>Goochland</span><span>Powhatan</span><span>Amelia</span><span>Hanover</span><span>Charles City</span><span>New Kent</span><span>King William</span><span>Prince George</span><span>Colonial Heights</span><span>Hopewell</span><span>Dinwiddie</span>
+        </div>
+      </div>
+      <div class="home-link">
+        <h3>Looking for house cleaning?</h3>
+        <p>Bedrooms, bathrooms, kitchens and living areas, on the same no-contract terms.</p>
+        <a href="https://www.perfectlymaidrva.com/services/home-cleaning" rel="nofollow noopener">See Home Cleaning &rarr;</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-row">
+      <img src="assets/perfectly-maid-logo.webp" alt="Perfectly Maid, Inc.">
+      <div class="contact">
+        <a href="tel:+18049227171">(804) 922-7171</a><br>
+        beth@perfectlymaidrva.com<br>
+        Midlothian, VA, serving the greater Richmond area
+      </div>
+    </div>
+    <p class="foot-small">Proposed design prepared by PrismAgent Solutions for Perfectly Maid, Inc. This is not the live website. Sample photos are CC0 stock images, not Perfectly Maid's team or clients. The form and receptionist on this page are previews and don't send anything.</p>
+  </div>
+</footer>
+
+<button class="rx-launch" type="button" data-rx-open aria-controls="rx-panel"><span class="pulse"></span>Need a quick answer?</button>
+<div class="rx-panel" id="rx-panel" role="dialog" aria-label="Receptionist preview">
+  <div class="rx-top">
+    <div><b>Perfectly Maid</b><small>AI receptionist preview &middot; English &amp; Español</small></div>
+    <button type="button" data-rx-close aria-label="Close preview">&times;</button>
+  </div>
+  <div class="rx-body">
+    <div class="msg bot">Hi! I'm Perfectly Maid's AI receptionist. I can answer questions about home and office cleaning, by voice or by typing.</div>
+    <div class="msg you">How much would it cost to clean our office every week?</div>
+    <div class="msg bot">Beth prices each office after a free walkthrough, based on its size, how often you'd like us and what you need done. Want me to pass along a walkthrough request? A phone number is all she needs.</div>
+  </div>
+  <div class="rx-actions"><span>Talk</span><span>Type a message</span></div>
+  <div class="rx-foot">Preview only. This sample conversation isn't live.</div>
+</div>
+
+<script>
+  (function () {
+    var panel = document.getElementById('rx-panel');
+    document.querySelectorAll('[data-rx-open]').forEach(function (b) {
+      b.addEventListener('click', function () { panel.classList.toggle('open'); });
+    });
+    document.querySelector('[data-rx-close]').addEventListener('click', function () { panel.classList.remove('open'); });
+    if (/[?&]chat=open/.test(location.search)) panel.classList.add('open');
+    if (/[?&]shot=full/.test(location.search)) document.querySelector('.rx-launch').style.display = 'none';
+    document.getElementById('sample-submit').addEventListener('click', function () {
+      document.getElementById('form-msg').classList.add('show');
+    });
+  })();
+</script>
+</body>
+</html>
